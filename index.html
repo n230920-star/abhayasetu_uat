@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>AbhayaSetu · Godavari Pushkaralu</title>
+<meta name="claude:search" content="AbhayaSetu is an interactive prototype of a public assistance platform for the Godavari Pushkaralu festival. Visitors try five services (missing person, emergency, elderly help, maps, voice and language help) and a supervisor dashboard with live case tracking. Includes a QR code to open the page. Similar to a helpdesk or case management demo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu&family=Noto+Sans+Devanagari&family=Noto+Sans+Oriya&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#f7f5ee;--card:#fff;--ink:#17302b;--mut:#5c6d68;--g:#1f6b50;--g2:#173f37;--gold:#d9a441;--ter:#dc6e45;--blue:#5385a3;--pur:#8a76b0;--line:#e3e0d4;--soft:#e4f0ea;--hd:rgba(247,245,238,.9);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c19;--card:#172823;--ink:#eaf2ee;--mut:#9db3ac;--line:#27403a;--soft:#1b3a31;--g:#3fae86;--hd:rgba(15,28,25,.9)}}
+:root[data-theme="dark"]{--bg:#0f1c19;--card:#172823;--ink:#eaf2ee;--mut:#9db3ac;--line:#27403a;--soft:#1b3a31;--g:#3fae86;--hd:rgba(15,28,25,.9)}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans","Noto Sans Telugu","Noto Sans Devanagari","Noto Sans Oriya","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;
+background-image:radial-gradient(circle at 12% 8%,rgba(31,107,80,.16),transparent 38%),radial-gradient(circle at 90% 30%,rgba(217,164,65,.14),transparent 35%),radial-gradient(circle at 20% 85%,rgba(83,133,163,.13),transparent 40%);background-attachment:fixed}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 18px;background:var(--hd);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:19}
+.logo{font-weight:800;letter-spacing:.5px}.logo b{color:var(--gold)}
+nav{display:flex;gap:4px;overflow-x:auto}nav a{padding:6px 11px;border-radius:99px;color:var(--ink);text-decoration:none;font-size:14px;white-space:nowrap}nav a:hover{background:var(--soft)}
+.sec{max-width:1080px;margin:auto;padding:46px 18px 8px}
+.eyebrow{color:var(--g);font-weight:700;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(40px,8vw,76px);line-height:1;margin:8px 0;font-weight:800}h1 span{color:var(--gold)}
+h2{font-size:clamp(24px,4vw,34px);margin:6px 0 4px}
+.sub{color:var(--mut);max-width:620px}
+.btn{border:0;cursor:pointer;padding:11px 20px;border-radius:12px;font:600 15px inherit;font-family:inherit;background:var(--g);color:#fff}
+.btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.chip{background:var(--card);border:1px solid var(--line);padding:6px 13px;border-radius:99px;font-size:13px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;padding-top:50px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.06)}.stat b{font-size:32px;display:block}.stat small{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.2s;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.12)}
+.dot{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:20px;color:#fff;margin-bottom:10px}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0;color:var(--mut);font-size:13.5px}.card em{display:block;margin-top:10px;color:var(--g);font-style:normal;font-size:13px;font-weight:700}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.box h4{margin:0 0 4px}.box p{margin:0;color:var(--mut);font-size:13.5px}
+.desk{margin:14px 0;background:linear-gradient(135deg,var(--g2),var(--g));color:#fff;border-radius:18px;padding:18px;text-align:center;font-weight:700}.desk small{display:block;font-weight:400;opacity:.85}
+.arrow{text-align:center;color:var(--g);font-size:22px;animation:b 1.4s infinite}@keyframes b{50%{transform:translateY(5px)}}
+.note{background:rgba(220,110,69,.13);border-left:4px solid var(--ter);padding:10px 14px;border-radius:10px;font-size:14px;margin-top:14px}
+.dash{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:18px;overflow:hidden}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.kpi{flex:1;min-width:110px;background:var(--soft);border-radius:12px;padding:10px 12px}.kpi b{font-size:24px;display:block}.kpi small{color:var(--mut)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.f{border:1px solid var(--line);background:transparent;color:var(--ink);padding:5px 12px;border-radius:99px;cursor:pointer;font:inherit;font-size:13px}.f.on{background:var(--g);color:#fff;border-color:var(--g)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:700px}th{text-align:left;color:var(--mut);font-weight:600;padding:6px 8px}td{padding:9px 8px;border-top:1px solid var(--line);vertical-align:middle}
+.tag{padding:2px 9px;border-radius:99px;color:#fff;font-size:12px;white-space:nowrap}
+.pr{height:7px;background:var(--line);border-radius:9px;overflow:hidden;min-width:90px}.pr i{display:block;height:100%;background:var(--g);transition:width .5s}
+.sm{padding:4px 10px;font-size:12px;border-radius:8px}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(10,25,21,.6);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:14px}.ov[hidden]{display:none}
+.pn{background:var(--card);border-radius:22px;width:min(560px,100%);max-height:90vh;overflow:auto;padding:22px;position:relative;animation:u .25s}@keyframes u{from{transform:translateY(20px);opacity:0}}
+.x{position:absolute;right:14px;top:12px;border:0;background:var(--soft);color:var(--ink);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:15px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+input,select{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:8px 4px;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;cursor:pointer;font:inherit;font-size:13px}.seg button.on{background:var(--soft);border-color:var(--g);font-weight:700}
+.steps{margin:14px 0}.st{display:flex;gap:10px;align-items:center;padding:7px 0;color:var(--mut)}.st i{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-style:normal;flex:none}
+.st.d{color:var(--ink)}.st.d i{background:var(--g);border-color:var(--g);color:#fff}.st.c i{border-color:var(--gold);box-shadow:0 0 0 4px rgba(217,164,65,.25)}
+.id{font:800 22px monospace;color:var(--g)}
+svg.map{width:100%;border-radius:14px;background:var(--soft);margin-top:10px}
+.say{background:var(--soft);padding:12px 14px;border-radius:12px;margin-top:12px;font-size:15px}
+.qr{display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:16px}
+#qrb{background:#fff;padding:10px;border-radius:12px;min-width:140px;min-height:140px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:40px 18px 30px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}nav{display:none}}
+</style></head><body>
+<header><div class="logo">ABHAYA<b>SETU</b></div><nav><a href="#services">Services</a><a href="#how">How it works</a><a href="#dash">Dashboard</a><a href="#plan">Plan</a><a href="#qr">QR</a></nav><div style="display:flex;gap:8px"><button class="f" id="th">☾ Theme</button>
+<select class="f" id="lsel" style="width:auto;padding:5px 10px" aria-label="Language">
+<option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option><option value="or">ଓଡ଼ିଆ</option></select></div></header>
+<main>
+<section class="sec hero"><div><div class="eyebrow">Godavari Pushkaralu · RGUKT Nuzvid</div><h1>ABHAYA <span>SETU</span></h1>
+<p class="sub" style="font-size:19px;color:var(--ink);font-weight:600">One platform. Five services. Every person matters.</p>
+<p class="sub">A smart, inclusive support solution: one shared case record so every request gets a clear owner, a status and a response. Try it below.</p>
+<div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn" onclick="go('#services')">Try a service</button><button class="btn o" onclick="go('#dash')">Supervisor view</button></div>
+<div class="chips"><span class="chip">📱 Website / QR</span><span class="chip">☎️ Phone helpline</span><span class="chip">🧑‍🤝‍🧑 Staff assistance</span></div></div>
+<div class="stats"><div class="stat"><b id="s1">0</b><small>Cases recorded</small></div><div class="stat"><b id="s2">0</b><small>Open now</small></div><div class="stat"><b>4</b><small>Languages in demo</small></div><div class="stat"><b>0</b><small>Public child data</small></div></div></section>
+
+<section class="sec" id="services"><div class="eyebrow">The solution</div><h2>Five essential services, one shared system</h2><p class="sub">Tap a card to run a live, simulated request. Sample information only.</p><div class="grid" id="sg"></div></section>
+
+<section class="sec" id="how"><div class="eyebrow">How it works</div><h2>Three ways to ask for help, one response process</h2>
+<div class="flow"><div class="box"><h4>📱 Website / QR</h4><p>For smartphone users</p></div><div class="box"><h4>☎️ Phone helpline</h4><p>Operator records the call</p></div><div class="box"><h4>🧑‍🤝‍🧑 Staff assistance</h4><p>For anyone needing help</p></div></div>
+<div class="arrow">↓</div><div class="desk">CENTRAL HELP DESK · CREATE A CASE ID<small>Record the need and location · check details · assign the right team</small></div><div class="arrow">↓</div>
+<div class="flow"><div class="box"><h4>01 Check &amp; assign</h4><p>Confirm details and route by service and zone.</p></div><div class="box"><h4>02 Team responds</h4><p>Authorised staff act and update status.</p></div><div class="box"><h4>03 Confirm &amp; close</h4><p>Record the outcome and close when resolved.</p></div></div>
+<div class="note"><b>Important:</b> urgent emergencies must also use official emergency services (112 / 108). This platform supports coordination; it does not replace them.</div></section>
+
+<section class="sec" id="dash"><div class="eyebrow">Behind the platform</div><h2>Supervisor dashboard</h2><p class="sub">Every request from every channel lands in one record. Create a case above and watch it appear here.</p>
+<div class="dash"><div class="kpis" id="kp"></div><div class="bar" id="fb"></div>
+<div class="bar"><button class="f" id="stf">🔒 Authorised staff view: OFF</button><button class="f" id="sim">▶ Simulate incoming requests</button></div>
+<div class="tw"><table><thead><tr><th>Case</th><th>Service</th><th>Zone</th><th>Channel</th><th>Details</th><th>Progress</th><th>Status</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div></section>
+
+<section class="sec" id="plan"><div class="eyebrow">Delivery plan</div><h2>From a working demo to an event-ready service</h2>
+<div class="flow"><div class="box"><h4>Step 1 · Build the demo</h4><p>Screens and workflows, sample data, simulated helpline entry, all five services.</p></div><div class="box"><h4>Step 2 · Small-area trial</h4><p>Limited staff group; check language, ease of use and response times.</p></div><div class="box"><h4>Step 3 · Expand with approval</h4><p>Privacy and security checks, approved helpline, trained teams, more zones.</p></div></div>
+<div class="note" style="background:rgba(31,107,80,.12);border-color:var(--g)"><b>Safe and realistic:</b> private case details · authorised staff access · identity checks · no public child data · manual fallback if the network fails.</div></section>
+
+<section class="sec" id="qr"><div class="eyebrow">Share</div><h2>Scan to open this portfolio</h2>
+<div class="qr"><div id="qrb"></div><div style="flex:1;min-width:220px"><p class="sub" style="margin-top:0">Print this QR on your poster. Scanning opens this page on any phone.</p><label for="qu">Page link</label><input id="qu"><button class="btn" style="margin-top:10px" onclick="mkqr()">Update QR</button></div></div></section>
+</main>
+<footer><b>R. Srinidhi · U. Swathi · A. Y. V. D. Santhoshini · K. Jeevitha</b><br>Project team · RGUKT Nuzvid · Prototype with sample data only</footer>
+<div class="ov" id="ov" hidden><div class="pn"><button class="x" onclick="cl()" aria-label="Close">✕</button><div id="pb"></div></div></div>
+
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const go=h=>document.querySelector(h).scrollIntoView({behavior:'smooth'});
+const Z=['Main Ghat','Pushkar Ghat','Bridge Approach','Bus Stand Zone','Medical Camp Zone'],CH=['Website / QR','Phone helpline','Staff assistance'];
+const S={
+missing:{n:'Missing Person Help',i:'🔍',c:'#1f6b50',t:'Support team',d:'Report a missing person and follow up through a secure case record.',st:['Report received','Case recorded','Identity & guardian verified','Safe handover recorded']},
+emergency:{n:'Emergency Help',i:'🚨',c:'#dc6e45',t:'Response team',d:'Record an incident, identify the zone and alert the authorised response team.',st:['Incident recorded','Location & urgency checked','Authorised team informed','Response status updated']},
+special:{n:'Elderly & Special Help',i:'♿',c:'#d9a441',t:'Assistance team',d:'Connect people who need extra assistance with assigned support staff.',st:['Support need recorded','Location confirmed','Support staff assigned','Assistance confirmed']},
+maps:{n:'Maps & Directions',i:'🗺️',c:'#5385a3',t:'Help staff',d:'Find verified facilities and get clear directions or staff guidance.',st:[]},
+voice:{n:'Voice & Language Help',i:'🗣️',c:'#8a76b0',t:'Help staff',d:'Ask questions in a preferred language and receive simple guidance.',st:['Language selected','Question spoken','Simple guidance given','Human support if needed']}};
+let cases=[],N=0,staff=false,flt='all',tm=null;
+function mk(type,who,zone,ch,step){const c={id:'AS-'+String(++N).padStart(4,'0'),type,who,zone,ch,step:step||0};cases.unshift(c);draw();return c}
+const nm=c=>(c.type==='missing'&&!staff)?esc(c.who[0]||'?')+'••• (protected)':esc(c.who);
+function draw(){
+ const open=cases.filter(c=>c.step<3).length;$('#s1').textContent=cases.length;$('#s2').textContent=open;
+ $('#kp').innerHTML=`<div class="kpi"><b>${cases.length}</b><small>Total</small></div><div class="kpi"><b>${open}</b><small>Open</small></div><div class="kpi"><b>${cases.length-open}</b><small>Resolved</small></div>`;
+ $('#fb').innerHTML=['all',...Object.keys(S).filter(k=>k!=='maps')].map(k=>`<button class="f ${flt===k?'on':''}" onclick="flt='${k}';draw()">${k==='all'?'All':S[k].n}</button>`).join('');
+ $('#tb').innerHTML=cases.filter(c=>flt==='all'||c.type===flt).map(c=>{const s=S[c.type];return `<tr><td><b>${c.id}</b></td><td><span class="tag" style="background:${s.c}">${s.n}</span></td><td>${esc(c.zone)}</td><td>${c.ch}</td><td>${nm(c)}</td><td><div class="pr"><i style="width:${(c.step+1)*25}%"></i></div></td><td>${s.st[c.step]}</td><td>${c.step<3?`<button class="btn sm" onclick="adv('${c.id}')">Advance</button>`:'✓'}</td></tr>`}).join('')||'<tr><td colspan="8">No cases yet.</td></tr>';
+}
+function adv(id){const c=cases.find(x=>x.id===id);if(c&&c.step<3){c.step++;draw();if($('#trk')&&$('#trk').dataset.id===id)trk(c)}}
+$('#stf').onclick=()=>{staff=!staff;$('#stf').textContent='🔒 Authorised staff view: '+(staff?'ON':'OFF');draw()};
+$('#sim').onclick=()=>{if(tm){clearInterval(tm);tm=null;$('#sim').textContent='▶ Simulate incoming requests';return}
+ $('#sim').textContent='⏸ Stop simulation';const w=['Ravi K.','Lakshmi D.','Anil P.','Sita R.','Mohan B.'],k=['missing','emergency','special'];
+ tm=setInterval(()=>{const r=a=>a[Math.floor(Math.random()*a.length)];const c=mk(r(k),r(w),r(Z),r(CH));if(Math.random()<.5)setTimeout(()=>adv(c.id),2500)},3000)};
+$('#sg').innerHTML=Object.keys(S).map((k,i)=>`<button class="card" onclick="op('${k}')"><div class="dot" style="background:${S[k].c}">${S[k].i}</div><h3>0${i+1} ${S[k].n}</h3><p>${S[k].d}</p><em>Try it →</em></button>`).join('');
+const cl=()=>{$('#ov').hidden=true;try{speechSynthesis.cancel()}catch(e){}};
+const opts=a=>a.map(x=>`<option>${x}</option>`).join('');
+const base=`<label>Zone</label><select id="fz">${opts(Z)}</select><label>How is this request coming in?</label><select id="fc">${opts(CH)}</select>`;
+function trk(c){const s=S[c.type];$('#rs').innerHTML=`<div id="trk" data-id="${c.id}"><div class="id">${c.id}</div><small style="color:var(--mut)">Owner: ${s.t}${c.type==='special'&&c.step>=2?' · Staff assigned: Asha (Telugu, Hindi)':''}</small><div class="steps">${s.st.map((t,i)=>`<div class="st ${i<c.step?'d':''} ${i===c.step?'c':''}"><i>${i<=c.step?'✓':i+1}</i>${t}</div>`).join('')}</div>${c.step<3?`<button class="btn" onclick="adv('${c.id}')">Simulate staff update</button>`:'<b style="color:var(--g)">Case closed ✓</b>'}</div>`}
+function sub(type,who){const c=mk(type,who,$('#fz').value,$('#fc').value);$('#fm').hidden=true;trk(c)}
+function op(k){const s=S[k];let h=`<h2>${s.i} ${s.n}</h2><p class="sub" style="font-size:14px">${s.d}</p>`;
+ if(k==='missing')h+=`<div id="fm"><label>Person’s name</label><input id="a1" value="Ravi"><label>Age group</label><select id="a2">${opts(['Child','Adult','Elderly'])}</select>${base}<button class="btn" style="margin-top:16px;width:100%" onclick="sub('missing',$('#a1').value||'Unknown')">Report missing person</button><div class="note">A possible match is only a lead. Identity and guardian relationship are verified before reunification.</div></div>`;
+ if(k==='emergency')h+=`<div class="note" style="margin-top:0"><b>In danger now?</b> Call 112 / 108 first.</div><div id="fm"><label>Incident type</label><select id="a1">${opts(['Medical','Crowd surge','Fire','Water safety'])}</select><label>Urgency</label><select id="a2">${opts(['High','Medium','Low'])}</select>${base}<button class="btn" style="margin-top:16px;width:100%;background:var(--ter)" onclick="sub('emergency',$('#a1').value+' · '+$('#a2').value)">Record incident</button></div>`;
+ if(k==='special')h+=`<div id="fm"><label>Support needed</label><select id="a1">${opts(['Wheelchair','Escort / guide','Assisted bathing','Accessible ghat route'])}</select>${base}<button class="btn" style="margin-top:16px;width:100%" onclick="sub('special',$('#a1').value)">Request support</button></div>`;
+ if(k==='maps')return mapv(h);
+ if(k==='voice')return voice();
+ $('#pb').innerHTML=h+'<div id="rs"></div>';$('#ov').hidden=false}
+const F={'Medical camp':[230,40],'Drinking water':[150,70],'Toilets':[110,125],'Help desk':[200,115],'Parking':[260,150],'Shuttle stop':[60,40]};
+function mapv(h){$('#pb').innerHTML=h+`<label>Where do you want to go?</label><select id="mf" onchange="mp()">${opts(Object.keys(F))}</select><div id="mo"></div>`;$('#ov').hidden=false;mp()}
+function mp(){const f=$('#mf').value,[x,y]=F[f],ys=Object.entries(F).map(([n,[a,b]])=>`<circle cx="${a}" cy="${b}" r="${n===f?7:4}" fill="${n===f?'#dc6e45':'#8a76b0'}"/>`).join('');
+ $('#mo').innerHTML=`<svg class="map" viewBox="0 0 300 180"><path d="M0 95 Q60 70 120 95 T300 85 V105 Q240 125 180 105 T0 115Z" fill="#5385a3" opacity=".35"/><polyline points="40,150 40,${y} ${x},${y}" fill="none" stroke="#1f6b50" stroke-width="3" stroke-dasharray="6 4"/>${ys}<circle cx="40" cy="150" r="7" fill="#1f6b50"/><text x="50" y="164" font-size="10" fill="#1f6b50">You are here</text></svg><div class="say">✅ <b>Verified:</b> ${f}. Follow the signs or ask the nearest staff member to guide you. (Sample map, not to scale.)</div>`}
+const Q={en:{l:'English',q:['Where is the help desk?','Where can I find water?','I am lost'],a:['Help desks are at every ghat entrance. Ask any staff member to guide you.','Drinking water points are near every medical camp and help desk. Follow the blue signs.','Stay where you are and tell the nearest staff. They will record a case and help you follow up.']},
+te:{l:'తెలుగు',q:['హెల్ప్ డెస్క్ ఎక్కడ?','తాగునీరు ఎక్కడ దొరుకుతుంది?','నేను తప్పిపోయాను'],a:['ప్రతి ఘాట్ ప్రవేశద్వారం వద్ద హెల్ప్ డెస్క్ ఉంటుంది. ఏ సిబ్బందినైనా అడగండి.','ప్రతి వైద్య శిబిరం, హెల్ప్ డెస్క్ దగ్గర తాగునీటి కేంద్రాలు ఉన్నాయి. నీలం బోర్డులను అనుసరించండి.','ఉన్నచోటే ఉండి, దగ్గరలోని సిబ్బందికి చెప్పండి. వారు కేసు నమోదు చేసి సహాయం చేస్తారు.']},
+hi:{l:'हिन्दी',q:['हेल्प डेस्क कहाँ है?','पानी कहाँ मिलेगा?','मैं खो गया हूँ'],a:['हर घाट के प्रवेश द्वार पर हेल्प डेस्क है। किसी भी स्टाफ से पूछें।','हर मेडिकल कैंप और हेल्प डेस्क के पास पीने के पानी की जगह है। नीले बोर्ड देखें।','जहाँ हैं वहीं रुकें और पास के स्टाफ को बताएं। वे केस दर्ज कर मदद करेंगे।']},or:{l:'ଓଡ଼ିଆ',q:['ହେଲ୍ପ ଡେସ୍କ କେଉଁଠି?','ପିଇବା ପାଣି କେଉଁଠି ମିଳିବ?','ମୁଁ ହଜିଯାଇଛି'],a:['ପ୍ରତ୍ୟେକ ଘାଟ ପ୍ରବେଶ ଦ୍ୱାରରେ ହେଲ୍ପ ଡେସ୍କ ଅଛି। ଯେକୌଣସି କର୍ମଚାରୀଙ୍କୁ ପଚାରନ୍ତୁ।','ପ୍ରତ୍ୟେକ ମେଡିକାଲ କ୍ୟାମ୍ପ ଓ ହେଲ୍ପ ଡେସ୍କ ପାଖରେ ପିଇବା ପାଣି ଅଛି। ନୀଳ ସାଇନବୋର୍ଡ ଅନୁସରଣ କରନ୍ତୁ।','ଯେଉଁଠି ଅଛନ୍ତି ସେଠି ରୁହନ୍ତୁ ଏବଂ ପାଖ କର୍ମଚାରୀଙ୍କୁ କୁହନ୍ତୁ। ସେମାନେ ମାମଲା ଦର୍ଜ କରି ସାହାଯ୍ୟ କରିବେ।']}};
+let lg='en';const LC={en:'en-IN',te:'te-IN',hi:'hi-IN',or:'or-IN'}
+function voice(){$('#pb').innerHTML=`<h2>🗣️ Voice &amp; Language Help</h2><p class="sub" style="font-size:14px">${S.voice.d}</p><label>1 · Choose your language</label><div class="seg">${Object.keys(Q).map(k=>`<button class="${k===lg?'on':''}" onclick="lg='${k}';voice()">${Q[k].l}</button>`).join('')}</div><label>2 · Ask a question</label><div class="chips" style="margin-top:0">${Q[lg].q.map((q,i)=>`<button class="f" onclick="ans(${i})">🎤 ${q}</button>`).join('')}</div><div id="vo"></div>`;$('#ov').hidden=false}
+function ans(i){const t=Q[lg].a[i];$('#vo').innerHTML=`<div class="say">${t}</div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sm" onclick="sp(${i})">🔊 Listen</button><button class="btn sm o" onclick="hum()">Talk to a person</button></div><div id="hm"></div>`;sp(i)}
+function sp(i){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(Q[lg].a[i]);u.lang=LC[lg];speechSynthesis.speak(u)}catch(e){}}
+function hum(){const c=mk('voice','Language help ('+Q[lg].l+')','Main Ghat','Phone helpline',3);$('#hm').innerHTML=`<div class="say">👤 Handed over to human help staff. Case <b>${c.id}</b> created.</div>`}
+function mkqr(){const b=$('#qrb');b.innerHTML='';try{new QRCode(b,{text:$('#qu').value,width:140,height:140})}catch(e){b.textContent='QR unavailable. Open the link directly.'}}
+$('#qu').value=location.href;mkqr();
+$('#th').onclick=()=>{const d=document.documentElement,dk=getComputedStyle(d).getPropertyValue('--bg').trim()==='#0f1c19';d.dataset.theme=dk?'light':'dark'};
+mk('missing','Anil P.',Z[1],CH[2],1);mk('emergency','Medical · High',Z[4],CH[1],2);mk('special','Wheelchair',Z[0],CH[0],2);
+</script>
+<!-- AbhayaSetu: water background + supervisor login. Paste just above </body> -->
+<style>
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:url("pushkaralu.jpg") center/cover no-repeat;opacity:.3}
+#lg-box{max-width:360px;margin-top:18px}
+#lg-box .btn{width:100%;margin-top:14px}
+#lg-err{color:var(--ter);margin-top:8px}
+</style>
+<script>
+(function(){
+  const USER='supervisor', PASS='Pushkar@2027';   // demo credentials
+  const dash=$('#dash .dash');
+  const box=document.createElement('div');
+  box.id='lg-box'; box.className='box';
+  box.innerHTML='<h4>🔒 Supervisor login</h4><label for="lg-u">Username</label><input id="lg-u" autocomplete="off"><label for="lg-p">Password</label><input id="lg-p" type="password"><button class="btn">Log in</button><div id="lg-err" role="alert"></div>';
+  const out=document.createElement('button');
+  out.className='f'; out.textContent='Log out'; out.style.marginBottom='10px';
+  dash.before(box); dash.prepend(out);
+  dash.hidden=true;
+
+  function login(){
+    if($('#lg-u').value.trim()===USER && $('#lg-p').value===PASS){
+      box.hidden=true; dash.hidden=false;
+      $('#lg-u').value=$('#lg-p').value=$('#lg-err').textContent='';
+    } else $('#lg-err').textContent='Wrong username or password.';
+  }
+  box.querySelector('button').onclick=login;
+  box.onkeydown=e=>{ if(e.key==='Enter') login(); };
+  out.onclick=()=>{
+    if(staff) $('#stf').click();   // hide protected names again
+    if(tm) $('#sim').click();      // stop the simulation
+    dash.hidden=true; box.hidden=false;
+  };
+})();
+</script>
+<script src="warning.js"></script>
+<script src="features.js"></script>
+<script src="i18n.js"></script>
+</body></html>
+
